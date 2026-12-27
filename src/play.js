@@ -71,8 +71,9 @@
   function appendChat(entry) {
     const div = document.createElement('div');
     div.className = 'chat-msg';
-    const tag = entry.isFirst ? '👑 #1 ' : '';
-    div.innerHTML = `<strong>${tag}${escapeHtml(entry.name)}:</strong> ${escapeHtml(entry.text)}`;
+    const tag = entry.isAdmin ? '🛡️ ' : entry.isFirst ? '👑 #1 ' : '';
+    const color = entry.isAdmin ? '#f87171' : '#fde047';
+    div.innerHTML = `<strong style="color:${color}">${tag}${escapeHtml(entry.name)}:</strong> ${escapeHtml(entry.text)}`;
     chatLog.appendChild(div);
     chatLog.scrollTop = chatLog.scrollHeight;
     if (entry.playerId) {
@@ -148,6 +149,15 @@
       onlineBadge.textContent = '🔴 RECONECTANDO...';
       setTimeout(() => { if (selfPlayer && lastCredentials) connect(lastCredentials.handle, lastCredentials.pin); }, 2500);
     };
+  }
+
+  const btnCopyPhrase = document.getElementById('btnCopyPhrase');
+  if (btnCopyPhrase) {
+    btnCopyPhrase.addEventListener('click', () => {
+      navigator.clipboard?.writeText(verifyCode.textContent || '');
+      btnCopyPhrase.textContent = '✅ Copiado!';
+      setTimeout(() => (btnCopyPhrase.textContent = '📋 Copiar frase'), 1800);
+    });
   }
 
   btnVerifyNow.addEventListener('click', () => {
