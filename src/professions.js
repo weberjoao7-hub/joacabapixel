@@ -1,8 +1,19 @@
 // 24 Categorias de Profissões em PT-BR (150+ palavras-chave) -> 28 Locais Reais de Joaçaba-SC
 const PROFESSION_RULES = [
   {
+    id: 'vereador',
+    keywords: ['veread', 'camara', 'legislat'],
+    workplaceId: 'camara',
+    workLabel: 'Câmara de Vereadores',
+    shirt: '#1e3a8a',
+    accent: '#facc15',
+    hat: 'none',
+    salary: 520,
+    quotes: ['Sessão na Câmara!', 'Projeto aprovado!']
+  },
+  {
     id: 'prefeito',
-    keywords: ['prefeit', 'veread', 'secretar', 'politic', 'governad', 'president', 'prefeitura', 'servidor'],
+    keywords: ['prefeit', 'secretar', 'politic', 'governad', 'president', 'prefeitura', 'servidor'],
     workplaceId: 'prefeitura',
     workLabel: 'Prefeitura de Joaçaba',
     shirt: '#1e3a8a',
@@ -12,8 +23,63 @@ const PROFESSION_RULES = [
     quotes: ['Assinando decreto!', 'Obra na XV!', 'Orçamento aprovado!']
   },
   {
+    id: 'naval',
+    keywords: ['naval', 'estaleir', 'lancha', 'iate', 'embarcac'],
+    workplaceId: 'estaleiro',
+    workLabel: 'Estaleiro de Lanchas',
+    shirt: '#0369a1',
+    accent: '#f8fafc',
+    hat: 'helmet',
+    salary: 620,
+    quotes: ['Construindo lanchas!', 'Mais empregos em JBA!']
+  },
+  {
+    id: 'psicologia',
+    keywords: ['psicolog', 'terapeut', 'saude mental', 'psicanal'],
+    workplaceId: 'psicologia',
+    workLabel: 'Clínica de Psicologia',
+    shirt: '#ccfbf1',
+    accent: '#14b8a6',
+    hat: 'none',
+    salary: 540,
+    quotes: ['Cuidando da mente!', 'Respira fundo!']
+  },
+  {
+    id: 'turismo',
+    keywords: ['turism', 'viag', 'guia', 'hotel', 'pousad'],
+    workplaceId: 'turismo',
+    workLabel: 'Agência de Turismo JBA',
+    shirt: '#0284c7',
+    accent: '#facc15',
+    hat: 'cap',
+    salary: 480,
+    quotes: ['Venha conhecer Joaçaba!', 'Roteiro turístico pronto!']
+  },
+  {
+    id: 'bebidas',
+    keywords: ['bebid', 'adega', 'cervej', 'chopp', 'vinho', 'distribuidor', 'emporio', 'bar '],
+    workplaceId: 'adega',
+    workLabel: 'Adega & Bebidas Misael',
+    shirt: '#7c2d12',
+    accent: '#fbbf24',
+    hat: 'none',
+    salary: 510,
+    quotes: ['Bebida gelada!', 'Saúde, Joaçaba!']
+  },
+  {
+    id: 'judo',
+    keywords: ['judo', 'judô', 'karate', 'jiu', 'artes marciais', 'sensei', 'dojo'],
+    workplaceId: 'judo',
+    workLabel: 'Dojô de Judô',
+    shirt: '#f8fafc',
+    accent: '#0f172a',
+    hat: 'none',
+    salary: 470,
+    quotes: ['Ippon!', 'Disciplina no tatame!']
+  },
+  {
     id: 'saude',
-    keywords: ['medic', 'enferm', 'dentist', 'fisio', 'psicolog', 'nutri', 'saude', 'doutor', 'dr ', 'hospital', 'hust', 'socorrist', 'biomedic', 'cirurg'],
+    keywords: ['medic', 'enferm', 'dentist', 'fisio', 'nutri', 'saude', 'doutor', 'dr ', 'hospital', 'hust', 'socorrist', 'biomedic', 'cirurg'],
     workplaceId: 'hust',
     workLabel: 'HUST — Hospital Santa Terezinha',
     shirt: '#f8fafc',
@@ -133,8 +199,19 @@ const PROFESSION_RULES = [
     quotes: ['Oferta do dia!', 'Caixa livre!']
   },
   {
+    id: 'carros',
+    keywords: ['carro', 'concessionar', 'catireir', 'automov', 'veicul', 'revend'],
+    workplaceId: 'oficina',
+    workLabel: 'Loja de Carros & Oficina',
+    shirt: '#b91c1c',
+    accent: '#facc15',
+    hat: 'cap',
+    salary: 490,
+    quotes: ['Carro revisado!', 'Negócio fechado!']
+  },
+  {
     id: 'comercio',
-    keywords: ['vend', 'comerc', 'loj', 'empresar', 'empreend', 'corretor', 'gerent', 'adm', 'administrad', 'rh', 'consultor', 'lojista'],
+    keywords: ['vend', 'comerc', 'loj', 'empresar', 'empreend', 'corretor', 'gerent', 'adm', 'administrad', 'rh', 'consultor', 'lojista', 'operac'],
     workplaceId: 'comercio',
     workLabel: 'Galeria Comercial XV',
     shirt: '#7c3aed',
@@ -145,7 +222,7 @@ const PROFESSION_RULES = [
   },
   {
     id: 'tech',
-    keywords: ['dev', 'program', 'ti', 'softw', 'dados', 'design', 'edit', 'video', 'social', 'market', 'stream', 'gamer', 'tech', 'analista', 'web', 'ia', 'cyber', 'suporte'],
+    keywords: ['dev', 'program', 't.i.', 'softw', 'dados', 'design', 'edit', 'video', 'social', 'market', 'stream', 'gamer', 'tech', 'analista', 'web', 'cyber', 'suporte'],
     workplaceId: 'techhub',
     workLabel: 'Polo Inovação / Hub Tech',
     shirt: '#0f172a',
@@ -268,14 +345,14 @@ const PROFESSION_RULES = [
 ];
 
 const DEFAULT_PROFESSION = {
-  id: 'cidadao',
-  workplaceId: 'comercio',
-  workLabel: 'Centro de Joaçaba',
-  shirt: '#6366f1',
-  accent: '#34d399',
+  id: 'aguardando',
+  workplaceId: 'hust',
+  workLabel: 'HUST (Aguardando Profissão)',
+  shirt: '#64748b',
+  accent: '#94a3b8',
   hat: 'none',
-  salary: 320,
-  quotes: ['Amo Joaçaba!', 'Bora pro Parque!']
+  salary: 0,
+  quotes: ['Esperando meu nome!', 'Comenta minha profissão!']
 };
 
 function normalizeText(str) {
