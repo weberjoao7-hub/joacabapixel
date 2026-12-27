@@ -1,6 +1,7 @@
 // Cliente Multiplayer Online de Joaçaba Pixel (@joacabapixel)
 (function () {
   const M = window.JOACABA_MAP;
+  const P = window.JOACABA_PROFESSIONS;
   const R = window.JOACABA_RENDERER;
 
   const canvas = document.getElementById('worldCanvas');
@@ -36,7 +37,47 @@
   let selfPlayer = null;
   const onlinePlayers = new Map(); // id -> player obj
   const speechBubbles = new Map(); // playerId -> { text, until }
-  let officialData = { followers_count: 25, residents: [] };
+  let officialData = { followers_count: 33, residents: [] };
+  let npcResidents = [];
+
+  function buildNpcResidents(list) {
+    const skins = ['#f2c594', '#e5b07d', '#c78a57', '#8d5a36', '#f7d5b2'];
+    const hairs = ['#3b2417', '#1a1a1f', '#784824', '#c9933b', '#2b2019'];
+    const out = [];
+    list.forEach((r, idx) => {
+      const prof = P.classifyProfession(r.job || '');
+      const lm = M.getLandmark(prof.workplaceId) || M.getLandmark('hust');
+      const lowJob = (r.job || '').toLowerCase();
+      let bx = lm ? lm.doorX : 195;
+      let by = lm ? lm.doorY : 350;
+      if (lowJob.includes('primeiro seguidor')) { bx = 1226; by = 668; }
+      else if (lowJob.includes('doom') || lowJob.includes('imperador')) { bx = 1736; by = 295; }
+      else if (prof.workplaceId === 'estadio') { bx = 92; by = 1240; }
+      else if (prof.workplaceId === 'aeroporto') { bx = 245; by = 112; }
+      else if (lowJob.includes('barqueir')) { bx = 1553; by = 599; }
+      // Espalhamento leve por índice
+      const angle = (idx % 6) * (Math.PI / 3);
+      const ring = Math.floor(idx / 6) % 2;
+      const x = bx + Math.cos(angle) * ring * 34;
+      const y = by + Math.sin(angle) * ring * 26;
+      out.push({
+        id: 'npc_' + idx,
+        accountKey: (r.ig_username || r.name || '').toLowerCase().replace(/^@/, ''),
+        name: r.name,
+        job: r.job || '',
+        workplaceId: prof.workplaceId,
+        shirt: idx === 0 ? '#eab308' : prof.shirt,
+        skin: skins[idx % skins.length],
+        hair: hairs[idx % hairs.length],
+        isFirstFollower: idx === 0,
+        isCouncil: idx < 15,
+        familyOf: r.familyOf || null,
+        isBaby: !!r.isBaby,
+        x, y, workX: x, workY: y, targetX: x, targetY: y, vx: 0, vy: 0, seed: idx * 7.3
+      });
+    });
+    return out;
+  }
 
   const keys = { up: false, down: false, left: false, right: false };
   const camera = { x: 745, y: 605, zoom: window.innerWidth < 700 ? 1.05 : 1.3 };
@@ -50,12 +91,14 @@
     y: route.axis === 'h' ? route.y : route.min + ((idx * 210) % (route.max - route.min))
   }));
 
-  // Carrega moradores oficiais para chips de escolha rápida
-  fetch(BACKEND_HTTP + '/api/state')
+  // Carrega moradores oficiais para chips de escolha rápida + NPCs vivos na cidade online!
+  fetch(BACKEND_HTTP + '/api/state?t=' + Date.now())
     .then((r) => r.json())
     .then((data) => {
       officialData = data;
+      npcResidents = buildNpcResidents(data.residents || []);
       (data.residents || []).forEach((r) => {
+        if (r.familyOf) return;
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'chip';
@@ -153,10 +196,33 @@
 
   const btnCopyPhrase = document.getElementById('btnCopyPhrase');
   if (btnCopyPhrase) {
-    btnCopyPhrase.addEventListener('click', () => {
-      navigator.clipboard?.writeText(verifyCode.textContent || '');
-      btnCopyPhrase.textContent = '✅ Copiado!';
-      setTimeout(() => (btnCopyPhrase.textContent = '📋 Copiar frase'), 1800);
+    btnCopyPhrase.addEventListener('click', async () => {
+      const txt = (verifyCode.textContent || '').trim();
+      if (!txt) return;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(txt);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, txt.length);
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+      btnCopyPhrase.textContent = copied ? '✅ Copiado!' : 'Segure o texto acima';
+      setTimeout(() => (btnCopyPhrase.textContent = '📋 Copiar frase'), 2000);
     });
   }
 
@@ -206,14 +272,27 @@
     if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') keys.right = false;
   });
 
-  // D-Pad touch/mouse
-  document.querySelectorAll('.dpad button[data-dir]').forEach((btn) => {
+  // Bloqueia menu de toque longo ("Copiar / Copiar imagem") no celular fora de campos de texto
+  document.addEventListener('contextmenu', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.id === 'verifyCode')) return;
+    e.preventDefault();
+  });
+  document.addEventListener('selectstart', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.id === 'verifyCode')) return;
+    e.preventDefault();
+  });
+
+  // D-Pad SVG touch/mouse (100% livre de seleção de texto no Android/iOS!)
+  document.querySelectorAll('.dpad-btn[data-dir]').forEach((btn) => {
     const dir = btn.dataset.dir;
-    const set = (v) => (e) => { e.preventDefault(); keys[dir] = v; };
-    btn.addEventListener('pointerdown', set(true));
-    btn.addEventListener('pointerup', set(false));
-    btn.addEventListener('pointerleave', set(false));
-    btn.addEventListener('pointercancel', set(false));
+    const onDown = (e) => { e.preventDefault(); e.stopPropagation(); keys[dir] = true; btn.classList.add('pressed'); };
+    const onUp = (e) => { e.preventDefault(); keys[dir] = false; btn.classList.remove('pressed'); };
+    btn.addEventListener('touchstart', onDown, { passive: false });
+    btn.addEventListener('touchend', onUp, { passive: false });
+    btn.addEventListener('touchcancel', onUp, { passive: false });
+    btn.addEventListener('mousedown', onDown);
+    btn.addEventListener('mouseup', onUp);
+    btn.addEventListener('mouseleave', onUp);
   });
 
   // Teleporte rápido
@@ -267,6 +346,37 @@
       }
     }
 
+    // Atualiza NPCs oficiais (barqueiro no barco, família do Eduardo junta, passeio perto do trabalho)
+    const boatProp = M.STREET_PROPS.find((p) => p.type === 'boat');
+    for (const n of npcResidents) {
+      if (boatProp && (n.job || '').toLowerCase().includes('barqueir')) {
+        n.x = boatProp.x + Math.sin(tick * 0.02) * 6 + 17;
+        n.y = boatProp.y + Math.sin(tick * 0.014) * 58 + 16;
+        continue;
+      }
+      if (n.familyOf) {
+        const parent = npcResidents.find((p) => p.name.toLowerCase() === n.familyOf.toLowerCase());
+        if (parent) {
+          n.x += (parent.x + (n.isBaby ? 18 : -20) - n.x) * 0.14;
+          n.y += (parent.y + (n.isBaby ? 6 : 2) - n.y) * 0.14;
+          continue;
+        }
+      }
+      const dx = n.targetX - n.x;
+      const dy = n.targetY - n.y;
+      if (Math.hypot(dx, dy) > 2) {
+        n.vx = (dx / Math.hypot(dx, dy)) * 0.7;
+        n.vy = (dy / Math.hypot(dx, dy)) * 0.7;
+        n.x += n.vx; n.y += n.vy;
+      } else {
+        n.vx = 0; n.vy = 0;
+        if (Math.random() < 0.01) {
+          n.targetX = n.workX + (Math.random() - 0.5) * 28;
+          n.targetY = n.workY + (Math.random() - 0.5) * 22;
+        }
+      }
+    }
+
     // Interpola outros jogadores
     for (const [id, p] of onlinePlayers.entries()) {
       if (selfPlayer && id === selfPlayer.id) continue;
@@ -286,15 +396,22 @@
     ctx.scale(camera.zoom, camera.zoom);
     ctx.translate(-camera.x, -camera.y);
 
-    const playersArr = [...onlinePlayers.values()].map((p) => ({
-      ...p,
-      isFirstFollower: p.isFirst
-    }));
+    const onlineKeys = new Set(
+      [...onlinePlayers.values()].map((p) => (p.ig || p.name || '').toLowerCase().replace(/^@/, ''))
+    );
+    const visibleNpcs = npcResidents.filter((n) => !onlineKeys.has(n.accountKey));
+    const playersArr = [
+      ...visibleNpcs,
+      ...[...onlinePlayers.values()].map((p) => ({
+        ...p,
+        isFirstFollower: p.isFirst
+      }))
+    ];
 
     R.drawWorld(
       ctx,
       tick,
-      { residents: playersArr, cars },
+      { residents: playersArr, cars, isMultiplayer: true },
       selfPlayer ? selfPlayer.id : null,
       true,
       new Set()
