@@ -30,7 +30,7 @@
       width: 100%; padding: 11px 12px; border-radius: 8px;
       border: 1px solid #334155; background: #0b0f1a; color: #fff; font-size: 14px;
     }
-    .login-card button {
+    .login-card button[type="submit"] {
       padding: 12px; border-radius: 8px; border: 2px solid #facc15;
       background: #eab308; color: #0f172a; font-family: "Press Start 2P", monospace;
       font-size: 11px; cursor: pointer;
@@ -112,11 +112,12 @@
       <div id="loginError" style="color:#f87171;font-size:12px;text-align:center;display:none;"></div>
       <div id="verifyBox" style="display:none;background:#0b1220;border:2px solid #38bdf8;border-radius:8px;padding:10px;text-align:center;">
         <div style="font-size:12px;color:#bae6fd;margin-bottom:6px;">🔒 Confirme que você é <strong id="verifyHandle">@user</strong>:</div>
-        <div style="font-size:11px;color:#cbd5e1;margin-bottom:6px;">Comente este código no último Reel do <strong>@joacabapixel</strong>:</div>
-        <div id="verifyCode" style="font-family:'Press Start 2P',monospace;font-size:16px;color:#facc15;background:#1e293b;padding:8px;border-radius:6px;margin-bottom:8px;user-select:all;">JBA-000</div>
+        <div style="font-size:11px;color:#cbd5e1;margin-bottom:6px;">Comente esta frase sobre o jogo no último Reel do <strong>@joacabapixel</strong>:</div>
+        <div id="verifyCode" style="font-size:13px;font-weight:800;color:#facc15;background:#1e293b;padding:8px;border-radius:6px;margin-bottom:8px;user-select:all;">Cheguei em Joaçaba Pixel! 🏙️ #42</div>
         <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button id="btnCopyPhrase" type="button" style="background:#334155;color:#fff;border:1px solid #64748b;padding:7px 9px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">📋 Copiar frase</button>
           <a href="https://www.instagram.com/joacabapixel/" target="_blank" style="background:#ec4899;color:#fff;text-decoration:none;padding:7px 10px;border-radius:6px;font-size:11px;font-weight:700;">Abrir @joacabapixel</a>
-          <button id="btnVerifyNow" type="button" style="background:#22c55e;color:#052e16;border:none;padding:7px 10px;border-radius:6px;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;">✅ Já comentei, verificar!</button>
+          <button id="btnVerifyNow" type="button" style="background:#22c55e;color:#052e16;border:none;padding:7px 10px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;">✅ Já comentei!</button>
         </div>
       </div>
       <div id="officialChips" class="residents-chips"></div>
