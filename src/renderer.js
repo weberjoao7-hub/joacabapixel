@@ -93,9 +93,9 @@
       drawCars(ctx, state.cars);
     }
 
-    // Moradores ordenados por Y (piloto voa dentro do avião, não anda no chão!)
-    const firstId = state.residents.length > 0 && !state.residents[0].isStarter ? state.residents[0].id : null;
-    const isPilot = (r) => r.workplaceId === 'aeroporto' || /pilot|aviad/i.test(r.job || '');
+    // Moradores ordenados por Y (piloto voa dentro do avião no estúdio; no multiplayer só #1 real ganha VIP)
+    const firstId = (!state.isMultiplayer && state.residents.length > 0 && !state.residents[0].isStarter) ? state.residents[0].id : null;
+    const isPilot = (r) => !state.isMultiplayer && (r.workplaceId === 'aeroporto' || /pilot|aviad/i.test(r.job || ''));
     const pilot = state.residents.find(isPilot);
     const sorted = [...state.residents].filter((r) => !isPilot(r)).sort((a, b) => a.y - b.y);
     for (const r of sorted) {
@@ -104,6 +104,9 @@
 
     // Avião animado do Aeroporto Santa Terezinha com o PILOTO dentro da cabine!
     drawAnimatedPlane(ctx, tick, pilot);
+
+    // Papai Noel passando com trenó e renas jogando presentes pelo céu de Joaçaba!
+    drawSantaSleigh(ctx, tick);
 
     // Tags de VAGAS flutuando sobre os prédios ainda sem funcionário
     for (const l of M.LANDMARKS) {
@@ -191,6 +194,137 @@
         const col = bright ? '#fde047' : '#38bdf8';
         px(ctx, lx, ry - 3, 4, 3, col);
         px(ctx, lx, ry + rh, 4, 3, col);
+      }
+      return;
+    }
+
+    if (style === 'shipyard') {
+      // Estaleiro de Lanchas Arthur Lins (na beira do Rio do Peixe!)
+      outlineRect(ctx, x, y, w, h, '#283645', '#0d0f14', 2);
+      outlineRect(ctx, x + 6, y + 10, w - 12, 64, '#cbd5e1', '#0d0f14', 2);
+      outlineRect(ctx, x + 4, y + 4, w - 8, 18, '#0369a1', '#0d0f14', 2);
+      px(ctx, x + 16, y + 30, 48, 36, '#1e293b');
+      // Doca de madeira entrando no Rio do Peixe + Lancha esportiva!
+      outlineRect(ctx, x + 14, y + 86, w + 26, 26, '#8a5a32', '#0d0f14', 2);
+      const bob = Math.sin(tick * 0.08) * 2;
+      outlineRect(ctx, x + w + 2, y + 124 + bob, 44, 22, '#f8fafc', '#0d0f14', 2);
+      px(ctx, x + w + 8, y + 128 + bob, 32, 6, '#0284c7');
+      px(ctx, x + w + 18, y + 135 + bob, 14, 8, '#38bdf8');
+      return;
+    }
+
+    if (style === 'psychology') {
+      // Clínica de Saúde Mental Dra. Márcia
+      outlineRect(ctx, x, y + 18, w, h - 18, '#d9f2ee', '#0d0f14', 2);
+      outlineRect(ctx, x - 2, y, w + 4, 22, '#0d9488', '#0d0f14', 2);
+      px(ctx, x + w / 2 - 8, y + 32, 6, 6, '#14b8a6');
+      px(ctx, x + w / 2 + 2, y + 32, 6, 6, '#14b8a6');
+      px(ctx, x + w / 2 - 6, y + 37, 12, 6, '#14b8a6');
+      px(ctx, x + w / 2 - 3, y + 43, 6, 4, '#14b8a6');
+      px(ctx, x + w / 2 - 7, y + h - 16, 14, 16, '#334155');
+      return;
+    }
+
+    if (style === 'tourism') {
+      // Agência Souto Lins Viagens & Turismo
+      outlineRect(ctx, x, y + 18, w, h - 18, '#e0f2fe', '#0d0f14', 2);
+      outlineRect(ctx, x - 2, y, w + 4, 22, '#0284c7', '#0d0f14', 2);
+      ctx.fillStyle = '#0ea5e9';
+      ctx.beginPath(); ctx.arc(x + w / 2, y + 40, 11, 0, Math.PI * 2); ctx.fill();
+      px(ctx, x + w / 2 - 6, y + 36, 7, 5, '#22c55e');
+      px(ctx, x + w / 2 + 1, y + 41, 6, 5, '#22c55e');
+      px(ctx, x + w / 2 - 7, y + h - 16, 14, 16, '#1e3a8a');
+      return;
+    }
+
+    if (style === 'drinks') {
+      // Adega & Bebidas Misael
+      outlineRect(ctx, x, y + 18, w, h - 18, '#d6c3a5', '#0d0f14', 2);
+      outlineRect(ctx, x - 2, y, w + 4, 22, '#7c2d12', '#0d0f14', 2);
+      outlineRect(ctx, x + 16, y + 32, 20, 24, '#92400e', '#0d0f14', 2);
+      px(ctx, x + 16, y + 38, 20, 3, '#cbd5e1');
+      px(ctx, x + 16, y + 48, 20, 3, '#cbd5e1');
+      outlineRect(ctx, x + w - 34, y + 34, 14, 18, '#facc15', '#0d0f14', 2);
+      px(ctx, x + w - 34, y + 32, 14, 5, '#ffffff');
+      px(ctx, x + w / 2 - 7, y + h - 16, 14, 16, '#451a03');
+      return;
+    }
+
+    if (style === 'judo') {
+      // Dojô de Judô Maria Weber (com tatame azul/amarelo visível!)
+      outlineRect(ctx, x, y + 18, w, h - 18, '#f1f5f9', '#0d0f14', 2);
+      outlineRect(ctx, x - 2, y, w + 4, 22, '#1e293b', '#0d0f14', 2);
+      outlineRect(ctx, x + 14, y + 28, w - 28, 36, '#eab308', '#0d0f14', 2);
+      px(ctx, x + 22, y + 34, w - 44, 24, '#2563eb');
+      px(ctx, x + w / 2 - 14, y + 44, 28, 4, '#0f172a');
+      px(ctx, x + w / 2 - 7, y + h - 16, 14, 16, '#334155');
+      return;
+    }
+
+    if (style === 'christmas_tree') {
+      // ÁRVORE DE NATAL GIGANTE DO CENTRO COM PISCA-PISCA, PRESENTES E NEVE CAINDO!
+      const cx = x + w / 2;
+      const baseY = y + h - 12;
+
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.85)';
+      ctx.beginPath(); ctx.ellipse(cx, baseY + 2, 46, 18, 0, 0, Math.PI * 2); ctx.fill();
+      outlineRect(ctx, cx - 8, baseY - 12, 16, 16, '#6b3e26', '#0d0f14', 2);
+
+      const tiers = [
+        { w: 72, y: baseY - 26, h: 18 },
+        { w: 60, y: baseY - 42, h: 18 },
+        { w: 48, y: baseY - 58, h: 18 },
+        { w: 34, y: baseY - 72, h: 16 },
+        { w: 20, y: baseY - 84, h: 14 }
+      ];
+      tiers.forEach((t, i) => {
+        outlineRect(ctx, cx - t.w / 2, t.y, t.w, t.h, i % 2 === 0 ? '#15803d' : '#166534', '#0d0f14', 2);
+        px(ctx, cx - t.w / 2 + 2, t.y + 2, t.w - 4, 3, '#e2e8f0');
+      });
+
+      // Estrela dourada pulsando no topo
+      const starGlow = 20 + Math.sin(tick * 0.15) * 6;
+      const sg = ctx.createRadialGradient(cx, baseY - 92, 2, cx, baseY - 92, starGlow);
+      sg.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+      sg.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(cx, baseY - 92, starGlow, 0, Math.PI * 2); ctx.fill();
+      outlineRect(ctx, cx - 7, baseY - 99, 14, 14, '#facc15', '#0d0f14', 2);
+      px(ctx, cx - 3, baseY - 95, 6, 6, '#fef9c3');
+
+      // Pisca-pisca colorido animado
+      const bulbColors = ['#ef4444', '#facc15', '#38bdf8', '#4ade80', '#f472b6', '#ffffff'];
+      const bulbs = [
+        [-24, -18], [-8, -16], [10, -18], [24, -15],
+        [-20, -34], [-4, -32], [14, -35],
+        [-14, -50], [2, -48], [14, -51],
+        [-8, -64], [8, -63], [0, -76]
+      ];
+      bulbs.forEach(([bx, by], idx) => {
+        const on = (Math.floor(tick / 10) + idx) % 3 !== 0;
+        const col = bulbColors[(idx + Math.floor(tick / 20)) % bulbColors.length];
+        px(ctx, cx + bx - 2, baseY + by - 2, 5, 5, on ? col : '#1e293b');
+      });
+
+      // Presentes coloridos em volta da árvore
+      const gifts = [
+        { gx: cx - 36, gy: baseY - 4, bg: '#ef4444', rib: '#facc15' },
+        { gx: cx - 22, gy: baseY + 2, bg: '#3b82f6', rib: '#ffffff' },
+        { gx: cx + 14, gy: baseY + 1, bg: '#22c55e', rib: '#ef4444' },
+        { gx: cx + 28, gy: baseY - 5, bg: '#a855f7', rib: '#fde047' },
+        { gx: cx - 4, gy: baseY + 5, bg: '#f59e0b', rib: '#dc2626' }
+      ];
+      for (const gf of gifts) {
+        outlineRect(ctx, gf.gx, gf.gy, 13, 11, gf.bg, '#0d0f14', 1.5);
+        px(ctx, gf.gx + 5, gf.gy, 3, 11, gf.rib);
+        px(ctx, gf.gx, gf.gy + 4, 13, 3, gf.rib);
+      }
+
+      // Neve caindo em cima da árvore e do Centro!
+      for (let i = 0; i < 32; i++) {
+        const sx = cx - 64 + ((i * 23 + Math.sin(tick * 0.04 + i) * 14) % 128);
+        const sy = y - 34 + ((tick * 0.85 + i * 19) % 150);
+        px(ctx, sx, sy, 3, 3, 'rgba(255, 255, 255, 0.9)');
       }
       return;
     }
@@ -600,17 +734,67 @@
 
     // Crachá duplo do Piloto voando junto com o avião (ex: ★ RAFA ASTRO / PILOTO DE AVIÃO)
     if (pilot) {
-      const nameLabel = ((pilot.isCouncil ? '★ ' : '') + pilot.name.toUpperCase()).slice(0, 15);
-      const jobLabel = (pilot.job || 'PILOTO DE AVIÃO').toUpperCase().slice(0, 16);
+      const nameLabel = (pilot.isCouncil ? '★ ' : '') + pilot.name.toUpperCase();
+      const jobLabel = (pilot.job || 'PILOTO DE AVIÃO').toUpperCase();
       drawCharacterBadge(ctx, pxPos, pyPos - 26, nameLabel, jobLabel, {
         border: '#38bdf8',
         nameColor: '#fde047',
         jobColor: '#bae6fd',
         bg: '#0f172a'
-      });
+      }, tick);
     } else {
       drawPixelTag(ctx, pxPos, pyPos - 26, '✈️ VAGA: PILOTO', '#11141c', '#facc15', '#facc15', true);
     }
+  }
+
+  // Papai Noel + Trenó + 3 Renas (com Rudolph de nariz vermelho!) sobrevoando Joaçaba e jogando presentes!
+  function drawSantaSleigh(ctx, tick) {
+    const cycle = 1320;
+    const phase = tick % cycle;
+    if (phase > 680) return;
+
+    const p = phase / 680;
+    const sx = -120 + p * (M.WORLD_W + 260);
+    const sy = 240 + Math.sin(p * Math.PI * 3) * 110;
+
+    // Presentes caindo do trenó
+    for (let i = 0; i < 3; i++) {
+      const dropPhase = (tick + i * 35) % 95;
+      const gx = sx - 18 - dropPhase * 0.6;
+      const gy = sy + 14 + dropPhase * 2.1;
+      const colors = ['#ef4444', '#22c55e', '#3b82f6'];
+      outlineRect(ctx, gx, gy, 11, 10, colors[i], '#0d0f14', 1.5);
+      px(ctx, gx + 4, gy, 3, 10, '#facc15');
+      px(ctx, gx, gy + 4, 11, 2, '#facc15');
+    }
+
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(sx + 18, sy + 4);
+    ctx.lineTo(sx + 92, sy + 2);
+    ctx.stroke();
+
+    // 3 Renas na frente (Rudolph com nariz vermelho!)
+    for (let r = 0; r < 3; r++) {
+      const rx = sx + 34 + r * 26;
+      const ry = sy - 2 + Math.sin(tick * 0.25 + r) * 3;
+      outlineRect(ctx, rx, ry, 16, 10, '#92400e', '#0d0f14', 1.5);
+      px(ctx, rx + 12, ry - 5, 6, 6, '#b45309');
+      px(ctx, rx + 13, ry - 9, 2, 4, '#fde68a');
+      if (r === 2) px(ctx, rx + 18, ry - 3, 3, 3, '#ef4444');
+    }
+
+    // Trenó vermelho + Papai Noel
+    outlineRect(ctx, sx - 20, sy - 6, 38, 16, '#dc2626', '#0d0f14', 2);
+    px(ctx, sx - 22, sy + 10, 42, 3, '#facc15');
+    outlineRect(ctx, sx - 17, sy - 16, 14, 12, '#a16207', '#0d0f14', 1.5);
+    outlineRect(ctx, sx, sy - 18, 12, 12, '#f2c594', '#0d0f14', 1.5);
+    px(ctx, sx + 1, sy - 12, 10, 5, '#ffffff');
+    px(ctx, sx, sy - 22, 12, 5, '#dc2626');
+    px(ctx, sx - 2, sy - 22, 4, 4, '#ffffff');
+
+    drawPixelTag(ctx, sx + 14, sy - 28, '🎅 HO HO HO! FELIZ NATAL!', '#7f1d1d', '#facc15', '#fef08a', true);
   }
 
   function drawBush(ctx, x, y) {
@@ -641,7 +825,24 @@
 
     // Sombra oval escura
     ctx.fillStyle = 'rgba(0,0,0,0.45)';
-    ctx.beginPath(); ctx.ellipse(x, y + 2, 8, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x, y + 2, r.isBaby ? 5 : 8, r.isBaby ? 3 : 4, 0, 0, Math.PI * 2); ctx.fill();
+
+    if (r.isBaby) {
+      // Versão Bebê fofinha (Bebê Mônica andando junto com os pais!)
+      outlineRect(ctx, x - 5, y - 9, 10, 8, '#f472b6', '#0d0f14', 1.5);
+      outlineRect(ctx, x - 5, y - 18, 10, 9, r.skin, '#0d0f14', 1.5);
+      px(ctx, x - 4, y - 17, 8, 3, r.hair);
+      px(ctx, x + 2, y - 20, 4, 3, '#ec4899');
+      px(ctx, x - 3, y - 13, 2, 2, '#0d0f14');
+      px(ctx, x + 1, y - 13, 2, 2, '#0d0f14');
+      px(ctx, x - 1, y - 11, 2, 2, '#38bdf8');
+      if (showNames || isFollowed) {
+        drawCharacterBadge(ctx, x, y - 24, `👶 ${r.name.toUpperCase()}`, 'BEBÊ', {
+          border: '#f472b6', nameColor: '#fbcfe8', jobColor: '#fde047', bg: '#1e1024'
+        });
+      }
+      return;
+    }
 
     // Calça azul + passinho
     outlineRect(ctx, x - 6, y - 6 + step, 6, 7, '#25528a', '#0d0f14', 2);
@@ -668,51 +869,77 @@
     px(ctx, x - 4, y - 21, 2, 2, '#0d0f14');
     px(ctx, x + 2, y - 21, 2, 2, '#0d0f14');
 
-    // Crachá flutuante com NOME + PROFISSÃO (1º seguidor com borda & nome arco-íris animado!)
+    // Crachá flutuante com NOME + PROFISSÃO (com efeito letreiro lento se for comprido!)
     if (showNames || isFollowed || r.isStarter || isFirst) {
       if (isFirst) {
-        const vipName = `#1 ${r.name.toUpperCase()}`.slice(0, 15);
-        const vipJob = (r.job ? r.job.toUpperCase() : '1º SEGUIDOR VIP').slice(0, 17);
+        const vipName = `#1 ${r.name.toUpperCase()}`;
+        const vipJob = (r.job ? r.job.toUpperCase() : '1º SEGUIDOR VIP');
         drawCharacterBadge(ctx, x, y - 38, vipName, vipJob, {
           border: `hsl(${rainbowHue}, 100%, 62%)`,
           nameColor: `hsl(${(rainbowHue + 40) % 360}, 100%, 72%)`,
           jobColor: '#fde047',
           bg: '#181026'
-        });
+        }, tick);
       } else {
-        const nameLabel = ((r.isMayor ? '👑 ' : r.isCouncil ? '★ ' : '') + r.name.toUpperCase()).slice(0, 15);
-        const jobLabel = r.job ? r.job.toUpperCase().slice(0, 16) : '';
+        const nameLabel = (r.isMayor ? '👑 ' : r.isCouncil ? '★ ' : '') + r.name.toUpperCase();
+        const jobLabel = r.job ? r.job.toUpperCase() : '';
         if (jobLabel && !r.isStarter) {
-          drawCharacterBadge(ctx, x, y - 34, nameLabel, jobLabel);
+          drawCharacterBadge(ctx, x, y - 34, nameLabel, jobLabel, null, tick);
         } else {
-          drawPixelTag(ctx, x, y - 34, nameLabel, '#12151e', '#facc15', '#fde047', true);
+          drawPixelTag(ctx, x, y - 34, nameLabel.slice(0, 16), '#12151e', '#facc15', '#fde047', true);
         }
       }
     }
   }
 
-  function drawCharacterBadge(ctx, cx, y, nameText, jobText, theme = null) {
+  function drawMarqueeLine(ctx, text, cx, baselineY, maxInnerW, font, color, tick) {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    const textW = ctx.measureText(text).width;
+    if (textW <= maxInnerW) {
+      ctx.textAlign = 'center';
+      ctx.fillText(text, Math.round(cx), baselineY);
+      return;
+    }
+    // Efeito letreiro contínuo e lento dentro da caixa recortada (clip)
+    const gap = 22;
+    const loopW = textW + gap;
+    const offset = (tick * 0.32) % loopW;
+    const leftEdge = Math.round(cx - maxInnerW / 2);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(leftEdge, baselineY - 10, maxInnerW, 13);
+    ctx.clip();
+    ctx.textAlign = 'left';
+    ctx.fillText(text, leftEdge - offset, baselineY);
+    ctx.fillText(text, leftEdge - offset + loopW, baselineY);
+    ctx.restore();
+  }
+
+  function drawCharacterBadge(ctx, cx, y, nameText, jobText, theme = null, tick = 0) {
     const border = theme ? theme.border : '#facc15';
     const nameColor = theme ? theme.nameColor : '#fde047';
     const jobColor = theme ? theme.jobColor : '#e2e8f0';
     const bg = theme ? theme.bg : '#12151e';
-    ctx.textAlign = 'center';
+    const maxInnerW = 92;
+
     ctx.font = 'bold 7px "Press Start 2P", monospace';
     const w1 = ctx.measureText(nameText).width;
     ctx.font = 'bold 5.5px "Press Start 2P", monospace';
     const w2 = ctx.measureText(jobText).width;
-    const tw = Math.ceil(Math.max(w1, w2)) + 10;
+
+    const innerW = Math.min(maxInnerW, Math.max(w1, w2));
+    const tw = Math.ceil(innerW) + 10;
     const h = 23;
     const left = Math.round(cx - tw / 2);
     const top = Math.round(y - h);
+
     outlineRect(ctx, left, top, tw, h, bg, border, theme ? 2 : 1.5);
     px(ctx, cx - 2, top + h, 4, 3, border);
-    ctx.font = 'bold 7px "Press Start 2P", monospace';
-    ctx.fillStyle = nameColor;
-    ctx.fillText(nameText, Math.round(cx), top + 10);
-    ctx.font = 'bold 5.5px "Press Start 2P", monospace';
-    ctx.fillStyle = jobColor;
-    ctx.fillText(jobText, Math.round(cx), top + 19);
+
+    drawMarqueeLine(ctx, nameText, cx, top + 10, innerW, 'bold 7px "Press Start 2P", monospace', nameColor, tick);
+    drawMarqueeLine(ctx, jobText, cx, top + 19, innerW, 'bold 5.5px "Press Start 2P", monospace', jobColor, tick);
   }
 
   function drawPixelTag(ctx, cx, y, text, bg, border, fg, pointer) {
