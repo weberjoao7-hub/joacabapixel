@@ -50,7 +50,8 @@
       const lowJob = (r.job || '').toLowerCase();
       let bx = lm ? lm.doorX : 195;
       let by = lm ? lm.doorY : 350;
-      if (lowJob.includes('primeiro seguidor')) { bx = 1226; by = 668; }
+      if ((r.name || '').toLowerCase() === 'eduardo') { bx = 290; by = 402; }
+      else if (lowJob.includes('primeiro seguidor')) { bx = 1226; by = 668; }
       else if (lowJob.includes('doom') || lowJob.includes('imperador')) { bx = 1736; by = 295; }
       else if (prof.workplaceId === 'estadio') { bx = 92; by = 1240; }
       else if (prof.workplaceId === 'aeroporto') { bx = 245; by = 112; }
