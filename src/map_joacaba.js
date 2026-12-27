@@ -79,6 +79,7 @@ const LANDMARKS = [
   { id: 'adega', shortName: 'ADEGA MISAEL', name: 'Empório & Bebidas Misael', vacancy: null, x: 612, y: 20, w: 134, h: 86, doorX: 679, doorY: 112, style: 'drinks' },
   { id: 'judo', shortName: 'DOJÔ DE JUDÔ', name: 'Academia de Judô Maria Weber', vacancy: null, x: 764, y: 20, w: 136, h: 86, doorX: 832, doorY: 112, style: 'judo' },
   { id: 'natal_centro', shortName: 'NATAL JOAÇABA', name: 'Árvore de Natal Gigante do Centro', vacancy: null, x: 1188, y: 555, w: 76, h: 105, doorX: 1226, doorY: 668, style: 'christmas_tree' },
+  { id: 'casa_eduardo', shortName: '❤️ CASA EDUARDO', name: 'Casa da Família Eduardo, Mariana & Mônica', vacancy: null, x: 248, y: 324, w: 84, h: 72, doorX: 290, doorY: 402, style: 'family_house' },
 
   // === LESTE (Morro Panorâmico & Área Rural / Fazenda Vale) ===
   { id: 'freibruno', shortName: 'FREI BRUNO', name: 'Monumento Frei Bruno (37m)', vacancy: null, x: 1756, y: 190, w: 168, h: 210, doorX: 1736, doorY: 295, style: 'freibruno' },
@@ -118,11 +119,15 @@ const HOUSES = [];
   for (const b of blocks) {
     for (let r = 0; r < b.rows; r++) {
       for (let c = 0; c < b.cols; c++) {
+        const hx = b.x0 + c * b.dx;
+        const hy = b.y0 + r * b.dy;
+        // Reserva espaço limpo para a Casa Própria da Família Eduardo (em frente ao HUST)
+        if (hx >= 240 && hx <= 340 && hy >= 315 && hy <= 405) continue;
         const pal = roofPalettes[(idx + r) % roofPalettes.length];
         HOUSES.push({
           id: idx,
-          x: b.x0 + c * b.dx,
-          y: b.y0 + r * b.dy,
+          x: hx,
+          y: hy,
           w: 44,
           h: 44,
           roofMain: pal[0],
