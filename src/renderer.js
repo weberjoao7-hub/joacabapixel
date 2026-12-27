@@ -261,6 +261,28 @@
       return;
     }
 
+    if (style === 'family_house') {
+      // Casa Própria da Família Eduardo, Mariana & Bebê Mônica (em frente ao HUST!)
+      // Jardim com cerquinha branca + florzinhas
+      outlineRect(ctx, x, y, w, h, '#2c5433', '#e2e8f0', 2);
+      px(ctx, x + 8, y + h - 10, 4, 4, '#f472b6');
+      px(ctx, x + w - 12, y + h - 10, 4, 4, '#facc15');
+      // Casa aconchegante com telhado vinho/terracota e chaminé
+      outlineRect(ctx, x + 12, y + 26, w - 24, h - 34, '#fef3c7', '#0d0f14', 2);
+      outlineRect(ctx, x + 8, y + 8, w - 16, 22, '#9f1239', '#0d0f14', 2);
+      for (let sy = y + 13; sy < y + 28; sy += 5) px(ctx, x + 10, sy, w - 20, 2, '#881337');
+      // Chaminé + fumacinha subindo
+      outlineRect(ctx, x + w - 24, y + 2, 10, 12, '#78350f', '#0d0f14', 1.5);
+      const sm = (tick * 0.3) % 14;
+      px(ctx, x + w - 21, y - 4 - sm, 4, 4, 'rgba(226, 232, 240, 0.7)');
+      // Janelas acesas bem quentinhas + coraçãozinho na porta!
+      px(ctx, x + 18, y + 34, 12, 10, '#fde047');
+      px(ctx, x + w - 30, y + 34, 12, 10, '#fde047');
+      px(ctx, x + w / 2 - 6, y + 40, 12, 22, '#78350f');
+      px(ctx, x + w / 2 - 2, y + 46, 4, 4, '#f43f5e');
+      return;
+    }
+
     if (style === 'christmas_tree') {
       // ÁRVORE DE NATAL GIGANTE DO CENTRO COM PISCA-PISCA, PRESENTES E NEVE CAINDO!
       const cx = x + w / 2;
