@@ -72,6 +72,14 @@ const LANDMARKS = [
   { id: 'feira', shortName: 'FEIRA AGRO', name: 'Feira Colonial & Agro Vale', vacancy: 'VAGA: AGRÔNOMO', x: 252, y: 1254, w: 128, h: 104, doorX: 316, doorY: 1368, style: 'shop', roof: '#3a6b46' },
   { id: 'comercio', shortName: 'COMÉRCIO XV', name: 'Galeria Comercial XV', vacancy: 'VAGA: EMPRESÁRIO', x: 396, y: 1254, w: 128, h: 104, doorX: 460, doorY: 1368, style: 'shop', roof: '#5d4a7a' },
 
+  // === NOVOS PRÉDIOS PEDIDOS PELOS SEGUIDORES + PRAÇA DE NATAL ===
+  { id: 'estaleiro', shortName: 'ESTALEIRO LANCHAS', name: 'Estaleiro Naval Arthur Lins', vacancy: null, x: 1384, y: 812, w: 80, h: 170, doorX: 1378, doorY: 896, style: 'shipyard' },
+  { id: 'psicologia', shortName: 'CLÍNICA MENTE', name: 'Clínica Psicóloga Dra. Márcia', vacancy: null, x: 998, y: 20, w: 142, h: 86, doorX: 1069, doorY: 112, style: 'psychology' },
+  { id: 'turismo', shortName: 'TURISMO JBA', name: 'Souto Lins Viagens & Turismo', vacancy: null, x: 1158, y: 20, w: 142, h: 86, doorX: 1229, doorY: 112, style: 'tourism' },
+  { id: 'adega', shortName: 'ADEGA MISAEL', name: 'Empório & Bebidas Misael', vacancy: null, x: 612, y: 20, w: 134, h: 86, doorX: 679, doorY: 112, style: 'drinks' },
+  { id: 'judo', shortName: 'DOJÔ DE JUDÔ', name: 'Academia de Judô Maria Weber', vacancy: null, x: 764, y: 20, w: 136, h: 86, doorX: 832, doorY: 112, style: 'judo' },
+  { id: 'natal_centro', shortName: 'NATAL JOAÇABA', name: 'Árvore de Natal Gigante do Centro', vacancy: null, x: 1188, y: 555, w: 76, h: 105, doorX: 1226, doorY: 668, style: 'christmas_tree' },
+
   // === LESTE (Morro Panorâmico & Área Rural / Fazenda Vale) ===
   { id: 'freibruno', shortName: 'FREI BRUNO', name: 'Monumento Frei Bruno (37m)', vacancy: null, x: 1756, y: 190, w: 168, h: 210, doorX: 1736, doorY: 295, style: 'freibruno' },
   { id: 'fazenda', shortName: 'FAZENDA VALE', name: 'Fazenda & Área Rural', vacancy: 'VAGA: FAZENDEIRO', x: 1746, y: 1130, w: 272, h: 228, doorX: 1734, doorY: 1244, style: 'farm' }
@@ -162,7 +170,10 @@ const CAR_ROUTES = [
 // Presets de câmera rápida
 const CAMERA_PRESETS = [
   { id: 'spawn', label: '🏠 Bairro (Dia 1)', x: 745, y: 605, zoom: 1.4 },
+  { id: 'natal', label: '🎄 Árvore de Natal', x: 1226, y: 605, zoom: 1.45 },
   { id: 'aeroporto', label: '✈️ Aeroporto & Avião', x: 265, y: 90, zoom: 1.1 },
+  { id: 'estaleiro', label: '🚤 Estaleiro Lanchas', x: 1435, y: 896, zoom: 1.3 },
+  { id: 'novos', label: '🥋 Judô/Adega/Turismo', x: 960, y: 85, zoom: 0.9 },
   { id: 'overview', label: '🗺️ Toda Joaçaba', x: 1020, y: 780, zoom: 0.56 },
   { id: 'camara', label: '🏛️ Câmara & Parque', x: 1140, y: 605, zoom: 1.2 },
   { id: 'prefeitura', label: '🏛️ Prefeitura & Banco', x: 1140, y: 290, zoom: 1.25 },
